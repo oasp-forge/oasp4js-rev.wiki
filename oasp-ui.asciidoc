@@ -1,0 +1,64 @@
+:toc:
+toc::[]
+
+= OASP UI
+
++OASP UI+ provides components which will make your application more responsive. The module contains such elements as +oaspGrid+ which helps you in creating layout of your dialogs' templates, +buttonBar+ which is a widget for grouping control buttons in a bar, +modal+ which supports you in implementing modal dialogs and +spinner+ for handling long running tasks. 
+
+TODO
+
+== Button Bar
+
+The button bar component helps you to create a group of buttons and define the actions you wants they have. 
+
+If you want to include this component on your application you need to do the next:
+
+=== Step 1: Create a button array
+
+We need to create a variable in the component controller and define all the buttons we want to include in the view. The buttons have the next attributes: 
+
+TODO -> Put a table with attributes (we have label, onClick and isActive for now)
+
+sample.component.ts
+[source,javascript]
+----
+(...)
+buttonDefs:Object = [ 
+   {
+        label: 'Remove',
+        onClick: function () {  
+           alert("Remove item");
+        },
+        isActive: function () {
+            return true;
+        }
+    },
+    {
+        label: 'Edit',
+        onClick: function () {  
+           alert("Edit item");
+        },
+        isActive: function () {
+            return true;
+        }
+    }
+];
+(...)
+----
+
+=== Step 2: Include the buttons in the template
+
+Now, we need to add the tag in the template
+
+sample.component.html
+[source,html]
+----
+<button-bar [buttonDefs]=buttonDefs></button-bar> 
+----
+
+Result:
+
+image::images/oasp-ui-button-bar.png[,scaledwidth=80%]
+
+
+

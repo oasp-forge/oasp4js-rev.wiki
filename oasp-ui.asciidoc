@@ -66,5 +66,9 @@ Result:
 
 image::images/oasp-ui-button-bar.png[scaledHeight=80%,scaledwidth=80%]
 
-== Button Bar
+== Modal Dialog
+
+The Modal plugin is a dialog box/popup window that is displayed on top of the current page.
+
+//TODO add how to use the OASP modal dialog <modal-dialog>
 

@@ -15,32 +15,37 @@ If you want to include this component on your application you need to do the nex
 
 === Step 1: Create a button array
 
-We need to create a variable in the component controller and define all the buttons we want to include in the view. The buttons have the next attributes: 
+We need to create a variable in the component controller and define all buttons we want to include in the view. The buttons have the next attributes: 
 
-TODO -> Put a table with attributes (we have label, onClick and isActive for now)
+TODO -> Put a table with attributes (we have label, onClick, hidden, class and isActive for now)
 
-sample.component.ts
++sample.component.ts+
+
 [source,javascript]
 ----
 (...)
 buttonDefs:Object = [ 
    {
-        label: 'Remove',
-        onClick: function () {  
-           alert("Remove item");
-        },
-        isActive: function () {
-            return true;
-        }
+          label: 'Accept',
+          onClick: function (context) {   
+            console.log("ACEPTAR");
+          },
+          isActive: function (context) {
+              return true;
+          },
+          class: 'btn btn-primary',
+          hidden: false
     },
     {
-        label: 'Edit',
-        onClick: function () {  
-           alert("Edit item");
-        },
-        isActive: function () {
-            return true;
-        }
+          label: 'Cancel',
+          onClick: function (context) {     
+            document.getElementById("modal-dialog").hidden = true ;
+          },
+          isActive: function (context) {
+              return true;
+          },
+          class: 'btn btn-warning',
+          hidden: false
     }
 ];
 (...)
@@ -48,9 +53,10 @@ buttonDefs:Object = [
 
 === Step 2: Include the buttons in the template
 
-Now, we need to add the tag in the template
+Now, we need to add the descriptor in the template
 
-sample.component.html
++sample.component.html+
+
 [source,html]
 ----
 <button-bar [buttonDefs]=buttonDefs></button-bar> 
@@ -58,7 +64,7 @@ sample.component.html
 
 Result:
 
-image::images/oasp-ui-button-bar.png[,scaledwidth=80%]
+image::images/oasp-ui-button-bar.png[scaledHeight=80%,scaledwidth=80%]
 
-
+== Button Bar
 

@@ -1,0 +1,40 @@
+== Table Pagination
+table-pagination is a independent component which particular purpose is provide tables or lists a paginated panel to navigate through the different pages where you can decide how many rows are in each page.
+
+== Structure
+The file distribution is the following:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*File* |*Functionality*
+|Pagination.component.html    | HTML code to define the style and distribution of the  pagination panel based on buttons
+|Pagination.component.ts      | TypeScript code to create the component and its logic
+|======================
+
+== Inputs and Outputs
+
+Needed inputs to work with and output:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Input* |*Functionality*
+|list            | Complete data list to be paginated
+|rowsPerPage     | Number of rows each page has to have.
+|======================
+
+And the data this component will return back is:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Output* |*Functionality*
+|paginationList | Part of the list depending on the currentPage and the rowsPerPage
+|======================
+
+== Example of use
+
+[source,javascript]
+----
+<pagination [list] = "objectList" [rowsPerPage] = "objectsPerPage" (paginationList) = "pagination($event)"></pagination>
+----
+== Server-Side
+TODO

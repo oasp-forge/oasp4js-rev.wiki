@@ -34,7 +34,11 @@ And the data this component will return back is:
 
 [source,javascript]
 ----
-<pagination [list] = "objectList" [rowsPerPage] = "objectsPerPage" (paginationList) = "pagination($event)"></pagination>
+<pagination
+   [list] = "objectList"
+   [rowsPerPage] = "objectsPerPage"
+   (paginationList) = "pagination($event)">
+</pagination>
 ----
 
 where "objectList" is *array* of data, objectsPerPage is a *number* and "pagination($event)" is the function handler for the returned *array* in "$event"

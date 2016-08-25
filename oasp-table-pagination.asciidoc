@@ -13,7 +13,7 @@ The file distribution is the following:
 
 == Inputs and Outputs
 
-Needed inputs to work with and output:
+Needed inputs and output:
 
 [width="80%",frame="topbot",options="header"]
 |======================

@@ -1,0 +1,41 @@
+== Search panel
+Component to automatically include a space and two buttons to clear and process the information from inputs.
+
+== Structure
+The file distribution is the following:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*File* |*Functionality*
+|Filters-table.component.html    | HTML code to define the style and parameters of the divs, form and buttons.
+|Filters-table.component.ts      | TypeScript code to create the component and its calls to methods.
+|======================
+
+== Inputs and Outputs
+
+Although this component has no inputs, it needs to define inside the search-panel selector the html tags that you want to insert inside the search form.
+
+And the data this component will return back is:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Output* |*Functionality*
+|filterValues        | array of values of the search form
+|======================
+
+== Example of use
+
+[source,html]
+----
+<filter-panel (filterValues) = "searchFilters($event)">
+  <label> Number </label>
+  <input type ="number" class="form-control">
+  <label> State </label>
+  <input type ="text" class="form-control">
+  <label> Waiter </label>
+  <input type ="text" class="form-control">
+</filter-panel>
+----
+
+== Server-Side
+TODO

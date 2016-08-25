@@ -1,0 +1,65 @@
+== Grid Table
+Grid Table is a component who displays an array of objects into columns of attributes and rows of values for each object.
+
+== Structure
+The file distribution is the following:
+
+[source]
+---------------------------------
+    └── app       
+        (...)
+        ├── oasp
+            └── oasp-ui
+                ├── grid-table
+                    ├── service
+                         └── Grid-table.service.ts 
+                    └── view
+                         ├── Grid-table.component.html
+                         └── Grid-table.component.ts
+        (...)
+---------------------------------
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*File* |*Functionality*
+|Grid-table.service.ts        | Methods to handle internal logic, provide access to mock and rest services
+|Grid-table.component.html    | HTML code to define the style and parameters of the table
+|Grid-table.component.ts      | TypeScript code to create the component and its calls to service
+|======================
+
+== Inputs and Outputs
+
+Needed inputs and output:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Input* |*Functionality*
+|headers            | list of the names of the column headers in order of appearance
+|attributeNames     | list of the names of the attributes to display in order of appearance
+|dataInput          | list of objects to display
+|======================
+
+And the data this component will return back is:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Output* |*Functionality*
+|objSelected        | Information of the object in the selected row
+|======================
+
+== Example of use
+
+[source,html]
+----
+<grid-table
+    [headers] ="headers"
+    [attributeNames] = "attributeNames"
+    [dataInput] = "listObjects"
+    (objSelected) = "rowSelected($event)">
+</grid-table>
+----
+
+where "headers" is an *array of strings*  , objectsPerPage is an *array of strings* and "pagination($event)" is the function handler for the returned *object* in "$event"
+
+== Server-Side
+TODO

@@ -1,6 +1,9 @@
 :toc:
 toc::[]
 
+= OASP MODAL-DIALOG
+
+
 == Modal Dialog
 
 The Modal plugin is a dialog box/popup window that is displayed overlapping the rest of the elements of the DOM. We are able to modify the behavior of the Modal using what in Angular2 are called "inputs". 

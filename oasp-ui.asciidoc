@@ -132,18 +132,6 @@ Then, `<ng-content>` will "show" any html-ng2 code we decided to write inside `p
 
 As it happens with hosting components in Angular2, we may think it could be necessary to import directives form every selector/component inside of `<ng-content>`, but it is not. The `modal-dialog` component will be a sort of view host, so we are able to introduce as much HTML-ng2 code as we want, and we won't need to add anything to `modal-dialog.component.ts`.
 
-[script,javascript]
-----
-import {GridTableComponent} from 'oasp/oasp-ui/...'
-
-@Component({
-  selector: 'modal-dialog',
-  templateUrl: './app/oasp/oasp-ui/modal-dialog/modal-dialog.component.html',
-  styleUrls: ['./app/oasp4js-sample.component.css'],
-  directives: [GridTableComponent ...]
-})
-----
-
 
 //TODO add how to use the OASP modal dialog <modal-dialog>
 

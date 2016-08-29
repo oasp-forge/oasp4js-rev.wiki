@@ -95,7 +95,7 @@ The attribute `[titleInput]` will match a variable in the Modal's TypeScript fil
 @Input('titleInput') header:Object;
 ----
 
-Taking into account that this component may have several usages, it is needed to make it flexible whether to be used for hosting alert style messages or even more components, self-developed or not, to perform some actions over data or DOM elements. Angular2 allows us by using the `<ng-content>` tag. It will be introduced into modal-dialog.component.html file as follows:
+Taking into account that this component may have several usages, it is needed to make it flexible whether to be used for hosting alert style messages or even more components, self-developed or not, to perform some actions over data or DOM elements. Angular2 allows us by using the `<ng-content>` tag. It will be introduced into `modal-dialog.component.html` file as follows:
 
 [source,html]
 ----
@@ -113,7 +113,7 @@ Taking into account that this component may have several usages, it is needed to
 <!--/modalComponent-->
 ----
 
-Then, `<ng-content>` will interpret any html-ng2 code we decided to write inside parent.component.html at the moment Modal is being called, even more self-created components with their own inputs, angular2 directives, and so on:
+Then, `<ng-content>` will "show" any html-ng2 code we decided to write inside `parent.component.html` at the moment Modal is being called, even more self-created components with their own inputs, angular2 directives, and so on:
 [source,html]
 ----
 <!--parentComponent-->

@@ -130,7 +130,7 @@ Then, `<ng-content>` will "show" any html-ng2 code we decided to write inside `p
 <!--/parentComponent-->
 ----
 
-Modal component must be able to interpret what will be inside of `<ng-content>` , that is why it is necessary to add every directive to the component definition on `modal.component.ts` file, as well as a correct import of the component:
+As it happens with hosting components in Angular2, we may think it could be necessary to import directives form every selector/component inside of `<ng-content>`, but it is not. The `modal-dialog` component will be a sort of view host, so we are able to introduce as much HTML-ng2 code as we want, and we won't need to add anything to `modal-dialog.component.ts`.
 
 [script,javascript]
 ----

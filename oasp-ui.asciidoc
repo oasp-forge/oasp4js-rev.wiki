@@ -95,6 +95,8 @@ The attribute `[titleInput]` will match a variable in the Modal's TypeScript fil
 @Input('titleInput') header:Object;
 ----
 
+=== Step 1: How to use `modal-dialog` component
+
 Taking into account that this component may have several usages, it is needed to make it flexible whether to be used for hosting alert style messages or even more components, self-developed or not, to perform some actions over data or DOM elements. Angular2 allows us by using the `<ng-content>` tag. It will be introduced into `modal-dialog.component.html` file as follows:
 
 [source,html]
@@ -131,6 +133,10 @@ Then, `<ng-content>` will "show" any html-ng2 code we decided to write inside `p
 ----
 
 As it happens with hosting components in Angular2, we may think it could be necessary to import directives form every selector/component inside of `<ng-content>`, but it is not. The `modal-dialog` component will be a sort of view host, so we are able to introduce as much HTML-ng2 code as we want, and we won't need to add anything to `modal-dialog.component.ts`.
+
+=== Result
+
+image::images/oasp-ui-modal-dialog.png[scaledHeight=80%,scaledwidth=80%]
 
 
 //TODO add how to use the OASP modal dialog <modal-dialog>

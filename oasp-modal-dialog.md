@@ -1,8 +1,11 @@
 :toc:
 toc::[]
 
-= OASP MODAL-DIALOG
+= OASP UI
 
++OASP UI+ provides components which will make your application more responsive. The module contains such elements as +oaspGrid+ which helps you in creating layout of your dialogs' templates, +buttonBar+ which is a widget for grouping control buttons in a bar, +modal+ which supports you in implementing modal dialogs and +spinner+ for handling long running tasks. 
+
+TODO
 
 == Modal Dialog
 

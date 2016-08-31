@@ -32,7 +32,7 @@ The component provides a container where you only have to construct the inputs t
 
 It is very important to tag every `<input>` you want to be processed with `#` and then pass the name in an array, because this is how the component know the values of your form.
 
-It is not necessary to put a `<fom>` tag, it is already inside the search-panel.
+It is not necessary to put a `<form>` tag, it is already inside the search-panel.
 
 [source,html]
 ----

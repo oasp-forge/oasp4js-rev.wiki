@@ -28,6 +28,11 @@ And the data this component will return back is:
 |======================
 
 == Example of use
+The component provides a container where you only have to construct the inputs to manage the info you want search for.
+
+It is very important to tag every `<input>` you want to be processed with `#` and then pass the name in an array, because this is how the component know the values of your form.
+
+It is not necessary to put a `<fom>` tag, it is already inside the search-panel.
 
 [source,html]
 ----

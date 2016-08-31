@@ -16,7 +16,7 @@ The file distribution is the following:
 [width="80%",frame="topbot",options="header"]
 |======================
 |*Input* |*Functionality*
-|SearchInputs        | array with all html inputs.
+|searchInputs        | array with all html inputs.
 |======================
 
 And the data this component will return back is:

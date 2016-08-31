@@ -34,6 +34,8 @@ It is very important to tag every `<input>` you want to be processed with `#` an
 
 It is not necessary to put a `<form>` tag, it is already inside the search-panel.
 
+If using dropdown-lists I would recommend including one default option with value "" e.g: `<option value="">All</option>` because this is what component return to all inputs when you click "clear".
+
 [source,html]
 ----
   <search-panel [searchInputs] = "[num, stat, waiter]" (searchValues) = "searchFilters($event)">

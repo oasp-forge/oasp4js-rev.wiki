@@ -27,14 +27,17 @@ And the data this component will return back is:
 |filterValues        | array of values of the search form.
 |======================
 
-== Example of use
-The component provides a container where you only have to construct the inputs to manage the info you want search for.
+== Remarks
+
+The component provides a container where you only have to construct the inputs to manage the info you want to search for.
 
 It is very important to tag every `<input>` you want to be processed with `#` and then pass the name in an array, because this is how the component know the values of your form.
 
 It is not necessary to put a `<form>` tag, it is already inside the search-panel.
 
 If using dropdown-lists I would recommend including one default option with value "" e.g: `<option value="">All</option>` because this is what component return to all inputs when you click "clear".
+
+== Example of use
 
 [source,html]
 ----

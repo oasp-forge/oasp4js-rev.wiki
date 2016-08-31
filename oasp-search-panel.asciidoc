@@ -7,34 +7,52 @@ The file distribution is the following:
 [width="80%",frame="topbot",options="header"]
 |======================
 |*File* |*Functionality*
-|Filters-table.component.html    | HTML code to define the style and parameters of the divs, form and buttons.
-|Filters-table.component.ts      | TypeScript code to create the component and its calls to methods.
+|Search-table.component.html    | HTML code to define the style and parameters of the divs, form and buttons.
+|Search-table.component.ts      | TypeScript code to create the component and its calls to methods.
 |======================
 
 == Inputs and Outputs
 
-Although this component has no inputs, it needs to define inside the search-panel selector the html tags that you want to insert inside the search form.
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Input* |*Functionality*
+|SearchInputs        | array with all html inputs.
+|======================
 
 And the data this component will return back is:
 
 [width="80%",frame="topbot",options="header"]
 |======================
 |*Output* |*Functionality*
-|filterValues        | array of values of the search form
+|filterValues        | array of values of the search form.
 |======================
 
 == Example of use
 
 [source,html]
 ----
-<filter-panel (filterValues) = "searchFilters($event)">
-  <label> Number </label>
-  <input type ="number" class="form-control">
-  <label> State </label>
-  <input type ="text" class="form-control">
-  <label> Waiter </label>
-  <input type ="text" class="form-control">
-</filter-panel>
+  <search-panel [searchInputs] = "[num, stat, waiter]" (searchValues) = "searchFilters($event)">
+    <div class = "searchFields propertyMargin-right">
+        <label> Number </label>
+        <input #num type ="number" class="form-control">
+    </div>
+
+    <div class = "searchFields propertyMargin-right">
+        <label> State </label>
+        <select #stat class="form-control">
+          <option value="">All</option>
+          <option value="Ordered">Ordered</option>
+          <option value="Cooking">Cooking</option>
+          <option value="Canceled">Canceled</option>
+          <option value="Done">Done</option>
+        </select>
+    </div>
+
+    <div class = "searchFields">
+        <label> Waiter </label>
+        <input #waiter type ="text" class="form-control">
+    </div>
+  </search-panel>
 ----
 
 == Server-Side

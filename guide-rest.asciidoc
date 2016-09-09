@@ -8,7 +8,7 @@ Http calls in Angular 2 by default return observables through RxJS, whereas $htt
 ==== Where to use them?
 In the project tree, we need to have some files dedicated to operations with the server. One of Angular 2 "key players" is the Service. Service files will perform operations underneath view Components. In order to distinguish Services for REST operations and Services with other purposes, a naming convention will be followed: `[..].service.rest.ts` , `[..].service.ts`.
 
-<br />
+_
 
 == Configuration
 It is necessary to follow 2 steps to use REST operations in Angular 2. First, we need to import the package from @angular, then inject it to the class through the constructor of the service (that is why .

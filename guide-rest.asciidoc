@@ -1,4 +1,9 @@
 = REST Operations
 
 === Introduction
-REST operations allow us to manage data sent from/to the server. Using them we are able to, for instance, retrieve a list of objects, edit several values of some of them, and send them back to persist their updated value. The goal of this guide is to show how REST operations to Oasp4j server-side are being performed in Angular 2. 
+REST operations allow us to manage data sent from/to the server. Using them we are able to, for instance, retrieve a list of objects, edit several values of some of them, and send them back to persist their updated value. 
+
+The goal of this guide is to show how REST operations to Oasp4j server-side are being performed in Angular 2. This framework has already implemented a very useful package for HTTP operations (@angular/http) and it provides operations such as GET, POST and DELETE.
+
+=== Where to use them?
+In the project tree, we need to have some files dedicated to operations with the server. One of Angular 2 "key players" is the Service. Service files will perform operations underneath view Components. In order to distinguish Services for REST operations and Services with other purposes, a naming convention will be followed: `*.service.rest.ts` , `*.service.ts`.

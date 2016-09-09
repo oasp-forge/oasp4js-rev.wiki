@@ -11,7 +11,7 @@ Http calls in Angular 2 by default return observables through RxJS, whereas $htt
 In the project tree, we need to have some files dedicated to operations with the server. One of Angular 2 "key players" is the Service. Service files will perform operations underneath view Components. In order to distinguish Services for REST operations and Services with other purposes, a naming convention will be followed: `[..].service.rest.ts` , `[..].service.ts`.
 
 === Configuration
-It is necessary to follow 2 steps to use REST operations in Angular 2. First, we need to import the package from @angular, then inject it to the class through the constructor of the service.
+It is necessary to follow 2 steps to use REST operations in Angular 2. First, we need to import the package from @angular, then inject it to the class through the constructor of the service (that is why .
 
 At `any.service.rest.ts`:
 [source,javascript]
@@ -42,6 +42,9 @@ export class BusinessOperations {
    //GET methods
    public tableGET = this.tablemgn + 'table/'
 
+   //POST methods
+   public tableSearchPOST = this.tablemgn + 'table/search/'
+
    constructor(){}
 
 }
@@ -63,10 +66,14 @@ REST operations will be located inside of functions of the `AnyServiceRest` clas
 [source,javascript]
 ----
 import {Http} from '@angular/http'
+import {Injectable} from '@angular/core'
 
-BO:BusinessOperations = new BusinessOperations();
+@Injectable
 export class AnyServiceRest {
+
+   BO:BusinessOperations = new BusinessOperations();
    constructor(private http:Http){}
+   
    getTablesREST(tableId){
       this.http.get(this.BO.tableGET)
                .map(response => {
@@ -81,4 +88,36 @@ export class AnyServiceRest {
 
 In this case, a REST operation to get a list of "Tables" is being performed. We specify the method of the http call by calling one of its attributes (*GET* method in last example). GET's syntax does not require any other parameter than the path the http call must follow. Later, we map the response to be a JSON file, and finally we subscribe to the http call and manage the retrieve data as we please. 
 
-*POST* method has a slightly different way to be called. It will need two more parameters: the data we want to send and the HTTP headers. Fortunately, we can use Angular2's Headers class to attach proper values.
+*POST* method has a slightly different way to be called. It will need two more parameters: the data we want to send and the HTTP headers. Fortunately, we can use Angular2's Headers class to attach proper values. Let's see an example of a POST http call that will use a JSON object as params. This operation will retrieve a paginated list of "Tables". We will specify which page we want to retrieve (`params.pagination.page`) and how many objects at max. must this list contain (`params.pagination.size`).
+
+[source,javascript]
+----
+import {Http, Headers} from '@angular/http'
+import {Injectable} from '@angular/core'
+
+@Injectable
+export class AnyServiceRest {
+   
+   BO:BusinessOperations = new BusinessOperations();
+   constructor(private http:Http){}
+   
+   getTablesREST(tableId){
+      let myHeaders = new Headers()
+      myHeaders.append('Content-Type', 'application/json')
+      params = {
+         pagination: {
+            page: 1,
+            size: 4,
+            total: true
+         }
+      }
+      this.http.get(this.BO.tableSearchPOST, params, {headers: myHeaders})
+               .map(response => {
+                  response.json()
+               })
+               .subscribe(data => {
+                  //anything you want to do with retrieved data
+               })
+   }
+}
+----

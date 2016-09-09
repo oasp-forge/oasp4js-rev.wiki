@@ -150,7 +150,7 @@ import {Table} from '../../models/table/table.model'
 
 @Component({
    selector: 'any-comp',
-   templateUrl: 'app/anycomponent/view/any.component.html'
+   templateUrl: 'app/anycomponent/view/any.component.html',
    providers: [AnyServiceRest]
 })
 

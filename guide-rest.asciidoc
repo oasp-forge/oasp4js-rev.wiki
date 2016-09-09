@@ -7,3 +7,17 @@ The goal of this guide is to show how REST operations to Oasp4j server-side are 
 
 === Where to use them?
 In the project tree, we need to have some files dedicated to operations with the server. One of Angular 2 "key players" is the Service. Service files will perform operations underneath view Components. In order to distinguish Services for REST operations and Services with other purposes, a naming convention will be followed: `[..].service.rest.ts` , `[..].service.ts`.
+
+=== Configuration
+It is necessary to follow 2 steps to use REST operations in Angular 2. First, we need to import the package from @angular, then injecting it to the class through the constructor of the service.
+
+`any.service.rest.ts`:
+[source,javascript]
+----
+import {Http} from '@angular/http'
+
+export class AnyServiceRest {
+   constructor(private http:Http){}
+}
+----
+Injecting a provider in the constructor of the class as `private` will create automatically an own variable callable through `this`.

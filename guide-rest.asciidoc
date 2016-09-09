@@ -22,6 +22,28 @@ export class AnyServiceRest {
 ----
 Injecting a provider in the constructor of the class as `private` will create automatically an own variable callable through `this`. 
 
+=== BusinessOperations
+
+REST Operations will need paths to be performed. Those paths will refer to server operations and will be defined as a URL like, for example, 
+[source,javascript]
+'http://server.service.rest/getTables'
+
+Being so specific, it seems at least convenient to store those string values into an object, so we can use them calling a simplified function or public method. In that case, we use a file for paths which we called `BusinessOperations.ts`, and it could look like
+
+[source,javascript]
+----
+export class BusinessOperations {
+
+   private serverPath = 'http:serverpath/sample-server/'
+   private tablemgn = this.serverPath + 'service/rest/tablemanagement/v1/'
+
+   //GET methods
+   public tableGET = this.tablemgn + 'table/'
+
+}
+----
+
+
 === Usage
 
 REST operations will be located inside of functions of the `AnyServiceRest` class as follows.
@@ -42,3 +64,5 @@ export class AnyServiceRest {
    }
 }
 ----
+
+In this case, 

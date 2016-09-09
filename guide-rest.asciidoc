@@ -40,9 +40,20 @@ export class BusinessOperations {
    //GET methods
    public tableGET = this.tablemgn + 'table/'
 
+   constructor(){}
+
 }
 ----
 
+That would allow us to perform http requests to correspondent paths easier and making it more intuitive, just by calling something like that:
+[source,javascript]
+----
+private BO:BusinessOperations = new BusinessOperations();
+
+sampleFunction(){
+   console.log(this.BO.tableGET); // 'http:serverpath/sample-server/service/rest/tablemanagement/v1/table/'
+}
+----
 
 === Usage
 
@@ -51,14 +62,15 @@ REST operations will be located inside of functions of the `AnyServiceRest` clas
 ----
 import {Http} from '@angular/http'
 
+BO:BusinessOperations = new BusinessOperations();
 export class AnyServiceRest {
    constructor(private http:Http){}
    getTablesREST(tableId){
-      this.http.get('path/table')
-               .map( response => {
+      this.http.get(this.BO.tableGET)
+               .map(response => {
                   response.json()
                })
-               .subscribe( data => {
+               .subscribe(data => {
                   //anything you want to do with retrieved data
                })
    }

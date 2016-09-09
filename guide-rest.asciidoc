@@ -5,6 +5,8 @@ REST operations allow us to manage data sent from/to the server. Using them we a
 
 The goal of this guide is to show how REST operations to Oasp4j server-side are being performed in Angular 2. This framework has already implemented a very useful package for HTTP operations (@angular/http) and it provides operations such as GET, POST and DELETE.
 
+Http calls in Angular 2 by default return observables through RxJS, whereas $http in Angular 1.x returns promises. Those observables will can be mapped to be interpreted as e.g. JSON (using function `map()`) and we'll can inspect the retrieve data using function `subscribe()`.
+
 === Where to use them?
 In the project tree, we need to have some files dedicated to operations with the server. One of Angular 2 "key players" is the Service. Service files will perform operations underneath view Components. In order to distinguish Services for REST operations and Services with other purposes, a naming convention will be followed: `[..].service.rest.ts` , `[..].service.ts`.
 
@@ -48,10 +50,10 @@ export class BusinessOperations {
 That would allow us to perform http requests to correspondent paths easier and making it more intuitive, just by calling something like that:
 [source,javascript]
 ----
-private BO:BusinessOperations = new BusinessOperations();
+BO:BusinessOperations = new BusinessOperations()
 
 sampleFunction(){
-   console.log(this.BO.tableGET); // 'http:serverpath/sample-server/service/rest/tablemanagement/v1/table/'
+   console.log(this.BO.tableGET) // 'http:serverpath/sample-server/service/rest/tablemanagement/v1/table/'
 }
 ----
 
@@ -77,4 +79,4 @@ export class AnyServiceRest {
 }
 ----
 
-In this case, 
+In this case, a REST operation to get a list of "Tables" is being performed. We specify the method of the http call by calling one of its attributes (GET method in last example). GET's syntax does not require any other parameter than the path the http call must follow. Later, we map the response to be a JSON file, and finally we subscribe to the http call and manage the retrieve data as we please. 

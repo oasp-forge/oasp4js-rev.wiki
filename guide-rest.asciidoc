@@ -130,7 +130,19 @@ As http calls' return type is Observable by default, we can subscribe to a funct
 
 Having this distribution of Project's files:
 
-= TODO
+[source]
+---------------------------------
+    └── app       
+        (...)
+        ├── anycomponent
+            └── view
+                ├── any.component.html  
+                ├── any.component.ts 
+            └── service
+                ├── any.service.rest.ts
+        (...)
+---------------------------------
+
 
 Given a `AnyComponent` like:
 

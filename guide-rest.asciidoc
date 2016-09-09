@@ -69,7 +69,7 @@ sampleFunction(){
 REST operations will be located inside of functions of the `AnyServiceRest` class as follows.
 [source,javascript]
 ----
-import {Http, Headers} from '@angular/http'
+import {Http, Headers, Response} from '@angular/http'
 import {Injectable} from '@angular/core'
 
 @Injectable

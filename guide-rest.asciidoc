@@ -1,9 +1,7 @@
-= REST Operations
-
 == Introduction
 REST operations allow us to manage data sent from/to the server. Using them we are able to, for instance, retrieve a list of objects, edit several values of some of them, and send them back to persist their updated value. 
 
-The goal of this guide is to show how REST operations to Oasp4j server-side are being performed in Angular 2. This framework has already implemented a very useful package for HTTP operations (@angular/http) and it provides operations such as GET, POST and DELETE.
+The goal of this guide is to show how REST operations to Oasp4j server-side are being performed in Angular 2. This framework has already implemented a very useful package for HTTP operations (`@angular/http`) and it provides operations such as GET, POST and DELETE.
 
 Http calls in Angular 2 by default return observables through RxJS, whereas $http in Angular 1.x returns promises. Those observables will can be mapped to be interpreted as e.g. JSON (using function `map()`) and we'll can inspect the retrieve data using function `subscribe()`.
 
@@ -103,7 +101,7 @@ export class AnyServiceRest {
    BO:BusinessOperations = new BusinessOperations();
    constructor(private http:Http){}
    
-   getTablesREST(tableId){
+   postTablesREST(tableId){
       let myHeaders = new Headers()
       myHeaders.append('Content-Type', 'application/json')
       params = {
@@ -126,7 +124,7 @@ export class AnyServiceRest {
 
 == Subscribe from "outside"
 
-As http calls' return type is Observable by default, we can subscribe to a function located in a Component that calls a `ServiceRest`'s method.
+As http calls' return type is Observable by default, we can subscribe to a function located in a Component that calls a `ServiceRest`'s method. Let's see an example where we have a `AnyComponent` class that has a sort of listener called "buttonClicked" that will call a function from its rest service `AnyServiceRest` that performs a http call and returns an Observable. The listener method will be able to subscribe from itself to the rest service function.
 
 Having this distribution of Project's files:
 
@@ -134,6 +132,9 @@ Having this distribution of Project's files:
 ----
     └── app       
         (...)
+        ├── models
+            └── table
+                ├── table.model.ts
         ├── anycomponent
             └── view
                 ├── any.component.html  
@@ -148,9 +149,31 @@ Given a `AnyComponent` like:
 
 [source,javascript]
 ----
-import {Component}
-----
+import {Component} from '@angular/core'
+import {AnyServiceRest} from '../service/any.service.rest'
+import {Table} from '../../models/table/table.model'
 
+@Component({
+   selector: 'any-comp',
+   templateUrl: 'app/anycomponent/view/any.component.html'
+   providers: [AnyServiceRest]
+})
+
+export class AnyComponent {
+   
+   myTables:Table[]
+   constructor(private anyRest:AnyComponentRest){
+      this.myTables = new myTables[]
+   }
+   
+   //listener
+   buttonClicked(){
+      this.anyRest.getTablesREST().subscribe(data => {
+         this.myTables = data
+      })
+   }
+}
+----
 
 
 

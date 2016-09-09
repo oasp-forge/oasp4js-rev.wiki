@@ -121,3 +121,23 @@ export class AnyServiceRest {
    }
 }
 ----
+
+=== Subscribe from "outside"
+
+As http calls' return type is Observable by default, we can subscribe to a function located in a Component that calls a `ServiceRest`'s method.
+
+Having this distribution of Project's files:
+
+= TODO
+
+Given a `AnyComponent` like:
+
+[source,javascript]
+----
+import {Component}
+----
+
+
+
+
+ 

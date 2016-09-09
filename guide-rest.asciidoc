@@ -170,6 +170,20 @@ export class AnyComponent {
 }
 ----
 
+Using this outer subscribe would allow us to directly use the response from the http call, even on the component's template. Let's imagine that `myTables` is the data provider for a table of objects Table:
+
+[source,html]
+----
+<table id="tablesCRUD">
+   <tbody>
+      <tr *ngFor="let table of myTables">
+         <td>
+            {{ table.state }}
+         </td>
+      </tr>
+   </tbody>
+</table>
+----
 
 
  

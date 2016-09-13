@@ -1,3 +1,5 @@
+= Need to be updated
+
 == Table Pagination
 table-pagination is a independent component created with the particular purpose of provide tables or lists a paginated panel to navigate through the different pages where you can decide how many rows are in each page.
 

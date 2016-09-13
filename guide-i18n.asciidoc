@@ -1,0 +1,114 @@
+== INTERNATIONALIZATION
+
+=== Introduction
+Is the process to involve the app in international markets, in this case, we use internationalization to translate every text into the user's desired language.
+
+=== How it is made
+In the project there is 3 main elements for internationalization:
+
+* **language.resources.ts** : global var with the basic information of the languages: name, code, and the URL of the icon (flag). **It is very important that the code property corresponds with the i18n Json property for that language**, because is the value that will be set in the cookie and read before.
+
+* **i18n.ts** : Json file where every string in the app should be defined and translated to all defined languages, then in the app code, strings should be replaced for instances to the correspondent string in i18n.
+
+* **oasp-i18n.service.ts** : This is where all the code to manage the set of cookies and change languages is located. There is also an exported var i18n. This is the var that will be shared to the app and will be the same no matter how many i18n-services you create.
+
+== Implementation explanation
+
+=== language resources
+
+this file contains an array of language information as the following:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Property* |*Explanation*
+|name         | name that will be displayed in the languageSelector
+|code         | name correspondence with the Json file
+|iconUrl      | url to the image displayed at the left of the name in the languageSelector
+|======================
+
+The function of this array is to simplify the access, selection and load of the available languages.
+
+=== i18n
+i18n Json file is a hierarchy of, at least, 3 children:
+
+[source]
+----
+i18n
+    └── language1
+             ├── component1
+                    ├── string1
+                    ├── string2
+                   (...)
+             ├── component2
+                    ├── string1
+           (...)
+    ├── language2
+             ├── component1 
+                    ├── string1
+  (...)
+----
+
+But if a component has sub-components, it is correct to create another children if it improves the organization:
+
+[source]
+----
+i18n
+    └── language1
+             ├── component1
+                    ├── string1
+                    ├── subcomponent1
+                             ├── string1
+                             ├── string2
+                  (...)
+----
+
+**If you make any change to any string in one language remember to make sure you change in all others languages.**
+
+=== oasp-i18n service
+
+This class has the functions needed to manage, set and read the cookies and language changes and the public var to use in the application:
+
+==== i18n var
+
+[source,javascript]
+----
+export var i18n = {};
+----
+
+The purpose of this global var is to have a common object i18n where every component can access and will have the same information, otherwise, a var inside the class will be created for every single instance of the service having different information. Taking this into account, string information comes from i18n.ts but is in this var where all the changes are handled.
+
+==== service class
+
+This service consists in three functions + 1 return function.
+
+[source,javascript]
+----
+//@parameter  name:string
+getCookie(name) //return string
+----
+
+This functions collects cookie information and based on a name returns the value of the cookie with the name provided. Useful function to get the language selected by the user before the page is reloaded.
+
+
+[source,javascript]
+----
+initI18n() //return void
+----
+
+Making use of the getCookie function, we get the value of the cookie with the language code, this code corresponds with the i18n json property for that language. e.g: en -> english, de -> deutsch, es -> español. 
+In case the code is undefined because is the first connection, the default language is English, so the cookie and the i18n  var are initialized with its value.
+
+[source,javascript]
+----
+//@parameter  code:string
+changeLanguage(code) //return void
+----
+
+Called from the languageSelector, this function receives a string with the code of the language, with this information, a cookie is modified and then the page is reloaded to refresh the language of the page.
+
+[source,javascript]
+----
+getI18n() //return i18n var
+----
+
+return i18n export var. This is how every component will get the same i18n despite each one has a different service class instance.

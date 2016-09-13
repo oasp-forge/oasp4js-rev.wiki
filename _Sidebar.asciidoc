@@ -5,7 +5,7 @@
 * link:guide-logging[Logging]
 * link:guide-rest[REST Operations]
 * link:guide-exceptions[Exception Handling]
-* link:guide-i18n[Internationalization (I18N)]
+* link:i18n-guide[Internationalization (I18N)]
 * link:guide-testing[Testing]
 
 === Coding 

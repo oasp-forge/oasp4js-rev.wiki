@@ -1,7 +1,7 @@
-= Need to be updated
-
 == Table Pagination
 table-pagination is a independent component created with the particular purpose of provide tables or lists a paginated panel to navigate through the different pages where you can decide how many rows are in each page.
+
+Due to the different type of hierarchies of data returned by the servers, server-side handling has been taken out of the component and only provides the information of the current page.
 
 == Structure
 The file distribution is the following:
@@ -20,8 +20,8 @@ Needed inputs and output:
 [width="80%",frame="topbot",options="header"]
 |======================
 |*Input* |*Functionality*
-|list            | Complete data list to be paginated
-|rowsPerPage     | Number of rows each page has to have.
+|numItems            | Number total of items.
+|rowsPerPage         | Number of rows each page has to have.
 |======================
 
 And the data this component will return back is:
@@ -29,21 +29,46 @@ And the data this component will return back is:
 [width="80%",frame="topbot",options="header"]
 |======================
 |*Output* |*Functionality*
-|paginationList | Part of the list depending on the currentPage and the rowsPerPage
+|eventCurrentPage    | Number with the currentPage selected by the user in the pagination button panel
 |======================
+
+== Implementation explanation
+
+Pagination component logic is basically composed by a change handler to maintain always updated pagination information and a pagination function.
+
+It is thought to return the number of the current page and outside the component use this information to call a server function to retrieve data.
+
+=== OnChanges
+
+Function ngOnChanges() initialize the component and stands for changes to update the number of pages to display and navigate.
+
+=== changePage
+
+When a user wants to change page, pagination component check if next page or previous are the first or the last page of the four maximum pages in display, if it is, component automatically shows the next or previous pages at a maximum of 4.
+
+This is implemented by a var called pageView, which always has a value multiple of 4. Checking if currentPage is lower than this number means that the previous 4 pages has to be shown, if currentPage is greater than pageView + 4 means that the next 4 pages (or less) has to be shown.
+
+Finally, currentPage is emitted as an event to the father component.
 
 == Example of use
 
-[source,javascript]
+html:
+[source,html]
 ----
-<pagination
-   [list] = "objectList"
-   [rowsPerPage] = "objectsPerPage"
-   (paginationList) = "pagination($event)">
+<pagination 
+      [numItems] = "numItems"
+      [rowsPerPage] = "4"
+      (eventCurrentPage) = "pagination($event)">
 </pagination>
 ----
 
-where "objectList" is *array* of data, objectsPerPage is a *number* and "pagination($event)" is the function handler for the returned *array* in "$event"
+component:
+[source,javascript]
+----
+  pagination(value){
+      this.pageData.pagination.page = value;
+      this.loadTables();
+  }
+----
 
-== Server-Side
-TODO
+pageData is the information sent to the server and loadTables() make the server call.

@@ -108,3 +108,15 @@ describe('MyPipe Tests', () => {
 
 As you can see if we take a look to our other tests and compare each other it is indeed very hard to figure out which one is a Component, a Service or a Pipe. That means that tests haves a great separation of concerns.
 
+= Overview of used technologies
+=== Karma
+Karma is a tool created by the Angular team itself, and it is one of some good frameworks for testing Angular (both JS and 2) projects.
+
+=== Istanbul
+TODO
+
+=== Mocha
+TODO
+
+=== Coveralls
+TODO

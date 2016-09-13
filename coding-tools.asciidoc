@@ -1,0 +1,23 @@
+= Development Tools
+
+=== Node.js and npm
+For the development of a _oasp4js-angular2_ application, several tools will be necessary. The first one, is *Node.js*. It is going to be used all along the development process. Another one related with *Node.js* is its package manager, *npm*. 
+
+The usage of *npm* is fundamental to install `package.json` dependencies once you clone a project from a repository, to install additional tools and also to run the application on a web browser and to test its `spec` files.
+
+==== npm commands
+
+`npm start` : Runs the application in `localhost:4200` by default
+
+`npm test` :  Runs every test implemented on `*.spec.ts` files 
+
+`npm install [...]` :  If it has no arguments, it will install every dependency required by the project
+
+
+=== Karma and Jasmine
+*karma* and *Jasmine* will be used on the testing phases of the project. *Karma* is essentially a tool which spawns a web server that executes source code against test code for each of the browsers connected. The results of each test against each browser are examined and displayed via the command line to the developer such that they can see which browsers and tests passed or failed.
+
+*Jasmine* is a Behavior Driven Development testing framework for JavaScript. It does not rely on browsers, DOM, or any JavaScript framework. Thus it's suited for websites, *Node.js* projects, or anywhere that JavaScript can run.
+
+=== Front-end development
+The main environment where the client-side of _oasp4js-angular2_ applications are developed is *Atom*. This editor perfectly supports *TypeScript* (the coding language for front-end), and allows the developer to install packages and even run and test the application from inside.

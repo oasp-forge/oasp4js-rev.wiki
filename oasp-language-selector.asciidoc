@@ -1,0 +1,54 @@
+== Language selector
+
+=== Introduction
+
+This component's goal is to manage the selection of a language between a list of languages. Is composed by a button which when clicked, reveals a list. It is made thinking that the button has the information of the current language and in the list appears the rest of the available languages.
+
+=== Inputs and outputs
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Input* |*Functionality*
+|list                  | list of languages.
+|======================
+
+And the data this component will return back is:
+
+[width="80%",frame="topbot",options="header"]
+|======================
+|*Output* |*Functionality*
+|changeLanguageEvent   | code of the language selected from the list
+|======================
+
+
+=== Implementation explanation
+
+languageSelector is composed by two components, the selector and a modal window, this modal window, implemented from a oasp-ui modal-dialog, serve as a confirmation window because the page has to be refreshed to change language and may cause a lost of not saved information.
+
+The selector switches the currentLanguage between the selected language from the list to show the currentLanguage always in the button and all the languages that can be selected in the list without the current one.
+
+The main function is onChanges() because is where the selector switches the option and the current languages and discard the current from the options.
+
+finally, if you click in the accept button of the modal, it calls confirm() to emit the selected language code.
+
+=== Example
+
+html:
+[source,html]
+----
+<languageSelector
+         [list] ="languages"
+         (changeLanguageEvent) = "changeLanguage($event)">
+</languageSelector>
+----
+
+component
+[source, javascript]
+----
+    changeLanguage(code){
+      this.oaspI18n.changeLanguage(code);
+    }
+----
+
+
+

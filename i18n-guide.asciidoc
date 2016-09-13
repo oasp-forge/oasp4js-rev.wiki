@@ -1,4 +1,4 @@
-= INTERNATIONALIZATION
+= Internationalization
 
 === Introduction
 Is the process to involve the app in international markets, in this case, we use internationalization to translate every text into the user's desired language.

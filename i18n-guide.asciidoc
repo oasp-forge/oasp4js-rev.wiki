@@ -1,4 +1,4 @@
-== INTERNATIONALIZATION
+= INTERNATIONALIZATION
 
 === Introduction
 Is the process to involve the app in international markets, in this case, we use internationalization to translate every text into the user's desired language.
@@ -112,3 +112,51 @@ getI18n() //return i18n var
 ----
 
 return i18n export var. This is how every component will get the same i18n despite each one has a different service class instance.
+
+== Use explanations
+
+Once yo have correctly implemented the languageSelector with your array of languages you can start using i18n this way:
+
+. First, you have to initiate i18n, to do that, you have to import the oasp-i18n.service class in main component and do a call for the function initi18n().
+
+. Then, you have to import oasp-i18n.service in every component that an i18n string has to be used. First declare an i18n var and use the function: getI18n() to give it value. Done this, you can use it this way on html : i18n.component.string .
+
+If you want to change languages, use the output event from languageSelector component to call the oasp-i18n service function changeLanguage(code). The code var is provided by the event basing on the code declared on the array of languages.
+
+For more information about how change language works, consult languageSelector component.
+
+== Example
+
+component:
+[source,javascript]
+----
+import {OaspI18n} from 'oasp/oasp-i18n/oasp-i18n.service';
+
+@Component({
+  selector:'component',
+  templateUrl:'app/component.html',
+  providers:[OaspI18n],
+})
+
+export class Component{
+  public i18n;
+  constructor(private oaspI18n: OaspI18n){
+      oaspI18n.initI18n(); //Only in main component
+      this.i18n = oaspI18n.getI18n();
+  }
+
+----
+
+html:
+[source,html]
+----
+    <div class = "searchFields propertyMargin-right">
+        <label> {{i18n.kitchen.offerName}} </label>
+        <input #offerName type ="text" class="form-control">
+    </div>
+
+    <div class = "searchFields propertyMargin-right">
+        <label> {{i18n.kitchen.mealName}} </label>
+        <input #mealName type ="text" class="form-control">
+    </div>
+----

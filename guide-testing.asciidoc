@@ -110,9 +110,40 @@ As you can see if we take a look to our other tests and compare each other it is
 
 = Overview of used technologies
 === Karma
-Karma is a tool created by the Angular team itself, and it is one of some good frameworks for testing Angular (both JS and 2) projects.
+Karma is essentially a tool which spawns a web server that executes source code against test code for each of the browsers connected. The results of each test against each browser are examined and displayed via the command line to the developer such that they can see which browsers and tests passed or failed.
 
-=== Istanbul
+A browser can be captured either:
+
+1. manually, by visiting the URL where the Karma server is listening. `http://localhost:9876/` by default,
+2. or automatically by letting Karma know which browsers to start when Karma is run. Example as follows:
+
+[source, javascript]
+----
+module.exports = function(config) {
+    //...
+    //jasmine setup
+    //...
+    customLaunchers: {
+      // chrome setup for travis CI using chromium
+      Chrome_travis_ci: {
+        base: 'Chrome',
+        flags: ['--no-sandbox']
+      }
+    },  
+    //...
+    browsers: ['Chrome'],
+    //...
+};
+----
+
+This configuration is done on the file `karma.conf.js`, located in the folder `[project]/config/`
+
+
+TODO
+
+=== Jasmine
+Jasmine is a Behavior Driven Development testing framework for JavaScript. It does not rely on browsers, DOM, or any JavaScript framework. Thus it's suited for websites, Node.js projects, or anywhere that JavaScript can run.
+
 TODO
 
 === Mocha

@@ -20,3 +20,4 @@
 === OASP Tutorial
 * link:tutorial-newapp[Start a new application]
 * link:tutorial-sample[Sample application]
+** link:tutorial-sample-crudcomponent[Create CRUD folder system]

@@ -27,6 +27,6 @@
 *** link:tutorial-sample-kitchencomponent[KitchenComponent]
 *** link:tutorial-sample-detailscomponent[DetailsComponent]
 ** Services
-*** LoginComponentRest
+*** LoginServiceRest
 *** CrudServiceRest
 *** KitchenServiceRest

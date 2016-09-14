@@ -30,7 +30,7 @@ Injecting a provider in the constructor of the class as `private` will create au
 
 REST Operations will need paths to be performed. Those paths will refer to server operations and will be defined as a URL like, for example,
 [source,javascript]
-'http://localhost:8081/oasp4j-sample-server/services/rest/tablemanagement/v1/getTables'
+'http://localhost:8081/oasp4j-sample-server/services/rest/tablemanagement/v1/table'
 
 Being so specific, it seems at least convenient to store those string values into an object, so we can use them calling a simplified function or public method. In that case, we use a file for paths which we called `BusinessOperations.ts`, and it could look like
 

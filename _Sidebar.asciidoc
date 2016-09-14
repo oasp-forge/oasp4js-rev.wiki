@@ -20,12 +20,13 @@
 === OASP Tutorial
 * link:tutorial-newapp[Start a new application]
 * link:tutorial-sample[Sample application]
-** View
+** link:tutorial-sample-basics[The basics]
+** Views
 *** link:tutorial-sample-logincomponent[LoginComponent]
 *** link:tutorial-sample-crudcomponent[CrudComponent]
 *** link:tutorial-sample-kitchencomponent[KitchenComponent]
 *** link:tutorial-sample-detailscomponent[DetailsComponent]
-** Service
+** Services
 *** LoginComponentRest
 *** CrudServiceRest
 *** KitchenServiceRest

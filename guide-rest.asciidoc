@@ -1,3 +1,5 @@
+= REST Operations
+
 === Introduction
 REST operations allow us to manage data sent from/to the server. Using them we are able to, for instance, retrieve a list of objects, edit several values of some of them, and send them back to persist their updated value. 
 

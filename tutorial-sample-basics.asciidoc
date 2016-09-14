@@ -3,4 +3,23 @@
 In this tutorial, we are going to have a trial about how to build the angular2 sample-application. As it is built on *angular2*, the application will be made up of *Components* and its injected *Services*. Components will host both the HTML template and the logic that will handle view-from events, to lead them to the Services.
 
 The structure of the project will continue as follows:
-
+[source]
+----
+oasp4js-sample
+    (...)
+    └── src
+        ├── app        
+            (...)
+            └── main
+                ├── table
+                    └── table.model.ts
+            └── anycomponent
+                ├── view
+                    └── any.component.html  
+                    └── any.component.ts 
+                ├── service
+                    └── any.service.rest.ts
+        ├── main.ts
+        ├── index.html
+    (...)
+----

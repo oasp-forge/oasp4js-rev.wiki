@@ -20,4 +20,15 @@
 === OASP Tutorial
 * link:tutorial-newapp[Start a new application]
 * link:tutorial-sample[Sample application]
-** link:tutorial-sample-crudcomponent[Create CRUD folder system]
+** View
+*** link:tutorial-sample-logincomponent[LoginComponent]
+*** link:tutorial-sample-crudcomponent[CrudComponent]
+*** link:tutorial-sample-kitchencomponent[KitchenComponent]
+*** link:tutorial-sample-detailscomponent[DetailsComponent]
+** Service
+*** LoginComponentRest
+*** CrudServiceRest
+*** KitchenServiceRest
+** oasp-ui
+*** <modal-dialog>
+*** <grid-table>

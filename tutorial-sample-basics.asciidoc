@@ -1,25 +1,43 @@
 = The Basics
 
-In this tutorial, we are going to have a trial about how to build the angular2 sample-application. As it is built on *angular2*, the application will be made up of *Components* and its injected *Services*. Components will host both the HTML template and the logic that will handle view-from events, to lead them to the Services.
+In this tutorial, we are going to have a trial about how to build the angular2 sample-application. As it is built on *angular2*, the application will be made up of *Components* and its injected *Services*. Components will contain both the HTML template and the logic that will handle view-from events, to lead them to the Services.
 
 The structure of the project will continue as follows:
-[source]
+[source, javascript]
 ----
 oasp4js-sample
     (...)
     └── src
         ├── app        
             (...)
-            └── main
-                ├── table
-                    └── table.model.ts
-            └── anycomponent
-                ├── view
-                    └── any.component.html  
-                    └── any.component.ts 
-                ├── service
-                    └── any.service.rest.ts
+            ├── main
+                ├── css
+                    └── *.css
+                ├── img
+                ├── models
+                    └── *.model.ts //models that match with DB tables
+                ├── resources
+                ├── views
+                    └── *component
+                        ├── service
+                            ├── *.service.ts
+                            └── *.service.rest.ts
+                        └── view
+                            ├── *.component.html
+                            └── *.component.ts
+                ├── BusinessOperations.ts
+                └── i18n.ts
+            ├── oasp
+                ├── oasp-i18n
+                ├── oasp-security
+                └── oasp-ui
+            └── test
+                └── *component
+                    ├── *.component.spec.ts
+                    └── *.service.spec.ts
+        (...)
         ├── main.ts
         ├── index.html
+        (...)
     (...)
 ----

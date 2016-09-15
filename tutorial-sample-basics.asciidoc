@@ -15,9 +15,9 @@ oasp4js-sample
                     └── *.css
                 ├── img
                 ├── models
-                    └── *.model.ts //models that match with DB tables
+                    └── *.model.ts                    //models that match with DB tables
                 ├── resources
-                ├── views
+                ├── views                             //every own component we may need to create
                     └── *component
                         ├── service
                             ├── *.service.ts
@@ -25,19 +25,24 @@ oasp4js-sample
                         └── view
                             ├── *.component.html
                             └── *.component.ts
-                ├── BusinessOperations.ts
-                └── i18n.ts
+                ├── BusinessOperations.ts             //paths for REST operations
+                └── i18n.ts                           //internationalization
             ├── oasp
                 ├── oasp-i18n
                 ├── oasp-security
                 └── oasp-ui
-            └── test
-                └── *component
-                    ├── *.component.spec.ts
-                    └── *.service.spec.ts
+            ├── test
+                └── *component                        
+                    ├── *.component.spec.ts            
+                    └── *.service.spec.ts              
+            ├── app.component.ts                      //main component of the application
+            └── app.component.html
         (...)
         ├── main.ts
         ├── index.html
         (...)
     (...)
 ----
+
+
+

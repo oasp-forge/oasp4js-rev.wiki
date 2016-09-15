@@ -44,5 +44,10 @@ oasp4js-sample
     (...)
 ----
 
+As it is shown on the last folder distribution, components will be developed on `views/` folder. Now, let's see how a main component, is created.
+
+= Creating the main component `oasp4js-sample`
+
+*Angular2* is a quite flexible framework that permits a very customized way of components' creation an usage. We will use a main component to contain the rest of them, acting as a root. It will be made up of two basic files, one coded in `TypeScript` and the other one in `html`.
 
 

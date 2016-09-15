@@ -35,8 +35,8 @@ oasp4js-sample
                 └── *component                        
                     ├── *.component.spec.ts            
                     └── *.service.spec.ts              
-            ├── app.component.ts                      //main component of the application
-            └── app.component.html
+            ├── oasp4js-sample.component.ts                      //main component of the application
+            └── oasp4js-sample.component.html
         (...)
         ├── main.ts
         ├── index.html

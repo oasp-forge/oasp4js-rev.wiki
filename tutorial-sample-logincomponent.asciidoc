@@ -1,1 +1,57 @@
 = Login Component
+
+This *LoginComponent* will be the "welcome" view for the application. Here, users are just supposed to enter their credentials and wait for the server to verify them. That is why it is necessary to implement a two-field-form on the template of this component.
+
+The complete structure of *LoginComponent* will be as follows (it will be located on `views/` folder):
+[source,javascript]
+----
+├── (...)
+├── views/
+      └── login/
+          ├── service/
+              └── ...                   //To be completed later
+          └── view/
+              ├── login.component.html  //template of the component
+              └── login.component.ts    //main file (component itself)
+├── (...)
+----
+
+The purpose now is to implement two files that will generate a view for our login. First, let's start with *LoginComponent*, which is the proper angular2 file.
+
+We initialize an Angular2 component by declaring it with the proper decorator: `@Component`.
+
+[source,javascript]
+----
+import {Component} from '@angular/core'
+
+@Component({
+  selector:'login',
+  templateUrl: 'app/main/views/login/view/login.component.html',
+})
+
+export class LoginComponent{
+  constructor(){
+  }
+}
+----
+
+Let's have a look about how the template `login.component.html` would be created.
+[source,html]
+----
+<div class="loginContainer">
+  <h1>
+    This is the login to the devonfw restaurant example application as technical showcase for an Angular2 client.
+  </h1>
+  <div>
+    <img src="app/main/img/login_logo.png">
+  </div>
+  <form>
+    <h2>Sign in</h2>
+    <div class="loginform">
+      <input type="text" [placeholder]="username">
+      <input type="password" [placeholder]="password">
+    </div>
+    <button type="submit" class="btn btn-success"</button>
+  </form>
+</div>
+----

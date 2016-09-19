@@ -61,6 +61,7 @@ import { Component } from '@angular/core'
 import { ROUTER_DIRECTIVES, Router, Routes } from "@angular/router"
 import { TimerWrapper } from '@angular/core/src/facade/async'
 import { Http, Response, Headers } from '@angular/http'
+
 import { HeaderComponent } from './main/views/header/Header.component'
 import { LoginComponent } from './main/views/login/Login.component'
 import { CrudComponent } from './main/views/crud/view/Crud.component'

@@ -1,4 +1,18 @@
 = Kitchen Component
 
+[source,javascript]
+----
+├── (...)
+├── views/
+      ├── crud/
+      ├── kitchen/
+          ├── service/
+              └── (...)
+          └── view/
+              ├── kitchen.component.html
+              └── kitchen.component.ts
+      └── login/
+├── (...)
+----
 === kitchen.component.ts
 === kitchen.component.html

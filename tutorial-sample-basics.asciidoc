@@ -48,6 +48,260 @@ As it is shown on the last folder distribution, components will be developed on 
 
 = Creating the main component `oasp4js-sample`
 
-*Angular2* is a quite flexible framework that permits a very customized way of components' creation an usage. We will use a main component to contain the rest of them, acting as a root. It will be made up of two basic files, one coded in `TypeScript` and the other one in `html`.
+*Angular2* is a quite flexible framework that permits a customized way of creating. We will use a main component to contain the rest of them, acting as a root. It will be made up of two basic files, one coded in `TypeScript` and the other one in `html`.
 
+The main component of this application will be named `oasp4js-sample`. Following the naming convention, it will be made up for two files: `oasp4js-sample.component.ts` and `oasp4js-sample.component.html`.
+
+== oasp4js-sample.component.ts
+This file will contain all the logic of the component. It will permit, for instance, create listeners for DOM elements, declare some initial values or even be a bridge between DOM and service operations. 
+
+[source,javascript]
+----
+//list of imports
++ import { Component } from '@angular/core' (...)
+
+//Router's paths for the 2 main views of the application, Tables and Kitchen
+@Routes([
+    { path: '', component: LoginComponent },
+    { path: '/Tables', component: CrudComponent },
+    { path: '/Kitchen', component: KitchenComponent }
+])
+
+//Declaration of the component.
+@Component({
+  moduleId: module.id,
+  selector: 'oasp4js-sample-app',
+  //template of the component
+  templateUrl: 'oasp4js-sample.component.html', 
+  //stylesheet(s)
+  styleUrls: ['./main/css/oasp4js-sample.component.css'], 
+  //providers from the framework
+  providers:[SecurityService, OaspI18n],
+  //Every component called by its tag on the template will be a directive for its father's component
+  directives: [HeaderComponent, ModalDialogComponent, ROUTER_DIRECTIVES] 
+})
+
+
+export class Oasp4jsSampleAppComponent {
+  //public/private attributes of the class
+  //if it is not specified, they will be private by default
+  title = "oasp4js-sample works!"
+  public autoLogTitle = "Ooops..."
+  public autoLogInfo = "Session time expired!"
+  i18n
+  
+  //private injected method create a private attribute by default
+  //that can be accessed through this keyword
+  constructor(
+    private router: Router,                     //this.router
+    private securityService: SecurityService,   //this.securityService
+    private oaspI18n : OaspI18n                 //this.oaspI18n
+  ){
+    //initialization of i18n component
+    this.oaspI18n.initI18n()
+    this.i18n = this.oaspI18n.getI18n()
+  }
+
+  validateLogin(username, password){
+      //calls a REST operation to validate the introduced credentials in DOM
+      this.securityService.funcionLogin(username,password)
+      //initializes the countdown of the session
+      this.securityService.functionsesionExpired()
+  }
+
+  hideAlertLogin(){
+      this.securityService.closeErrorLogin()
+  }
+}
+---- 
+
+== oasp4js-sample.component.html
+
+This HTML file will be the visual template for our component. When we call the selector of a component by using its tag, the template of the component will be shown.
+
+[source,html]
+----
+<!-- In Angular2 templates it is possible to introduce values from component's variables or even from functions -->
+<div id="">
+   <header [logged]="securityService.getLogged()" [user] ="securityService.getUser()"></header>
+   <!-- <router-outlet> will contain the router option -->
+   <div class = "app-body">
+      <router-outlet></router-outlet>
+   </div>
+   <label class ="footer">{{i18n.footer.title}}</label>
+</div>
+
+
+<!-- Auto-login modal -->
+<modal-dialog id="showPopup"
+*ngIf="securityService.getSessionExpired()"
+[modal]=true
+[TITLE]=autoLogInfo
+[type]="'info'"
+class="modaldialog">
+  <form (ngSubmit)="validateLogin(usernameLogin.value, passwordLogin.value)" #loginForm="ngForm">
+      <div [hidden]="securityService.geterrorLogin()" class="alert alert-danger">
+        <a href="#" class="close" (click) ="hideAlertLogin()">&times;</a>
+        {{i18n.loginPage.failed}}
+      </div>
+
+      <div [hidden]="user.valid || user.pristine" class ="login-alert">
+        {{i18n.loginPage.form.usernameError}}
+      </div>
+      <input [placeholder]="i18n.loginPage.form.usernamePlaceHolder" type="text" style="margin-bottom:10px;" #usernameLogin class="form-control" required ngControl="username"  #user="ngForm">
+
+      <div [hidden]="pass.valid || pass.pristine" class ="login-alert">
+        {{i18n.loginPage.form.passwordError}}
+      </div>
+      <input type="password" [placeholder]="i18n.loginPage.form.passwordPlaceHolder" style="margin-bottom:10px;" #passwordLogin class="form-control" required ngControl="password"  #pass="ngForm">
+
+      <button type="submit" class="btn btn-success" [disabled]="!loginForm.form.valid">{{i18n.buttons.submitBtn}}</button>
+  </form>
+</modal-dialog>
+----
+
+= Update `i18n.ts`
+
+This file will contain every piece of text we use in the application, such as titles, labels, information texts and so on. We have to create (if it is not by default) an `export var` that is going to be called `i18n`. This variable is a JSON object that will be accessed taking into account the language the user's chosen.
+
+First, let's update it just in English, declaring a simple base structure:
+
+[source,javascript]
+----
+export var i18n = {
+   en : {
+                        loginPage : {
+                            intro : "This is the login to the devonfw restaurant example application as technical showcase for an Angular2 client.",
+                            signIn : "Sign in",
+                            failed : "Authentication failed. Please try again!",
+                            form : {
+                                usernamePlaceHolder : "Username",
+                                usernameError : "Please enter your username",
+                                passwordPlaceHolder : "Password",
+                                passwordError : "Please enter your password"
+                            }
+                        },
+
+                        header: {
+                            title : "Restaurant Sample Application",
+                            logged : "Logged in as",
+                            tablesTab : "Tables",
+                            kitchenTab : "Kitchen",
+                            confirm : {
+                                title : "Confirmation",
+                                bodyMsg1 : "If you change the language, the page will we reloaded and you may lose any do not saved changes.",
+                                bodyMsg2 : "Are you sure?"
+                            }
+                        },
+
+                        footer: {
+                            title : "@OASP 2016"
+                        },
+
+                        buttons : {
+                            logOffBtn : "Log off",
+                            submitBtn : "Submit",
+                            clearBtn : "Clear",
+                            searchBtn : "Search",
+                            editBtn : "Edit",
+                            cancelBtn : "Cancel",
+                            doneBtn : "Done",
+                            addBtn : "Add",
+                            removeBtn : "Remove"
+                        },
+
+                        searchPanel : {
+                            title : "Search",
+                        },
+
+                        pagination : {
+                            next: "Next",
+                            previous : "Previous"
+                        },
+
+                        tables : {
+                            title : "Tables",
+                            number : "Table number",
+                            state : "State",
+                            waiter : "Waiter",
+                            btns : {
+                                free : "Free",
+                                occupy : "Occupy",
+                                reserve : "Reserve",
+                                cancel : "Cancel Reservation"
+                            }
+                        },
+
+                        details : {
+                            title: "Details of table #",
+                            status : "Status",
+                            offers : "Offers",
+                            number: "Number",
+                            description: "Description",
+                            state: "State",
+                            price : "Price",
+                            comment : "Comment"
+                        },
+
+                        kitchen : {
+                            title: "Kitchen",
+                            id : "ID",
+                            orderID : "OrderID",
+                            offerName : "Offer name",
+                            mealName : "Meal name",
+                            sideDishName : "Side dish name",
+                            available : "Available",
+                            assigned : "Assigned"
+                        }
+                    },
+}
+----
+
+= Update `BusinessOperations.ts`
+
+This application will do requests operations to the oasp4j-sample-server. That is why, as long as we run the server as a SpringBoot application locally (by default in `localhost:8081/oasp4j-sample-server/`, we will need to update the server base path and all the operations we are going to need:
+
+[source,javascript]
+----
+import { Injectable } from '@angular/core'
+
+@Injectable()
+export class BusinessOperations {
+
+  private serverPath = 'http://localhost:8081/oasp4j-sample-server/'
+  public tablemgn = this.serverPath + 'services/rest/tablemanagement/v1/'
+  public offermgn = this.serverPath + 'services/rest/offermanagement/v1/'
+  public salesmgn = this.serverPath + 'services/rest/salesmanagement/v1/'
+  public securitymgn = this.serverPath + 'services/rest/security/v1/'
+  public loginmgn = this.serverPath + 'services/rest/'
+
+  /*
+  * GET operations
+  */
+  public tablesGET = this.tablemgn + 'table/'
+  public offersGET = this.offermgn + 'offer'
+  public orderPositionParamsGET = this.salesmgn + 'orderposition?mealOrSideDish=true&state=ORDERED'
+  public csrfGET = this.securitymgn + 'csrftoken'
+  /*
+  * POST operations
+  */
+  public tablesPOST = this.tablemgn + 'table/'
+  public tableSearchPOST = this.tablemgn + 'table/search'
+  public orderSearchPOST = this.salesmgn + 'order/search'
+  public orderPOST = this.salesmgn + 'order/'
+  public productSearchPOST = this.offermgn + 'product/search'
+  public offerSearchPOST = this.offermgn + 'offer/search'
+  public orderPositionPOST = this.salesmgn + 'orderposition/'
+  public loginPOST = this.loginmgn + 'login'
+  public logOutPost = this.loginmgn + 'logout'
+
+  constructor(){}
+
+}
+
+----
+
+This file has a `service` "shape" and will be injected in every REST service we use in the application. It won't let us to be confused with long URLs we may use.
+
+Now we are ready to create our first view component.
 

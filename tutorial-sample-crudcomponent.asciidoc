@@ -247,6 +247,8 @@ export class CrudComponent{
      [modal]=true
      [TITLE]=modalHeader
      class="modaldialog">
+       <!-- <tableDetails> will show another CRUD in a modal window -->
+       <!-- We will come back to this later on this tutorial -->
        <tableDetails 
         [parentTable]="selectedTable" 
         (closeWindowEvent)="hideModalDialog = $event" 

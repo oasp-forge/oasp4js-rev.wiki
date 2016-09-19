@@ -1,0 +1,158 @@
+= CrudComponent
+
+[source,javascript]
+----
+├── (...)
+├── views/
+      ├── crud/
+          ├── service/
+              └── (...)
+          └── view/
+              ├── crud.component.html
+              └── crud.component.ts
+      └── login/
+├── (...)
+----
+This component will be shown when the application navigates to `Tables/`. The template will contain a CRUD component from `oasp-ui`, a search panel, a button-bar and a pagination, to show a limited number of `Table` objects. This tables will have a certain number of attributes that will be shown on each column of the CRUD. 
+
+We will perform actions by selecting one of each row from the table and clicking one of the enabled options of the button-bar. 
+
+=== crud.component.ts
+[source,javascript]
+----
+import { Component } from '@angular/core'
+import { Router } from '@angular/router'
+import { Table } from '../../../models/table/Table.model'
+import { DetailsComponent } from '../../details/view/Details.component'
+import { PaginationComponent } from '../../../../oasp/oasp-ui/table-pagination/Pagination.component'
+import { ModalDialogComponent } from '../../../../oasp/oasp-ui/modal-dialog/modal-dialog.component'
+import { GridTableComponent } from '../../../../oasp/oasp-ui/grid-table/view/Grid-table.component'
+import { SearchPanelComponent } from '../../../../oasp/oasp-ui/search-panel/Search-panel.component'
+import { CrudRestService } from '../service/Crud.service.rest'
+import { OaspI18n } from '../../../../oasp/oasp-i18n/oasp-i18n.service'
+import { SecurityService} from '../../../../oasp/oasp-security/oasp-security.service'
+
+@Component({
+  selector:'crud',
+  templateUrl:'app/main/views/crud/view/Crud.component.html',
+  providers:[
+    SecurityService, 
+    CrudRestService, 
+    OaspI18n
+  ],
+  directives:[
+    DetailsComponent, 
+    PaginationComponent, 
+    ModalDialogComponent, 
+    GridTableComponent, 
+    SearchPanelComponent
+  ],
+})
+
+export class CrudComponent{
+
+  public selectedTable = new Table(
+    0,
+    undefined,
+    undefined,
+    undefined,
+    undefined
+  )
+
+  public tables:Table[]
+  public headers: string[]
+  public attributeNames: string[] = ["number", "state", "waiter"]
+  public states: string[] = ["FREE", "OCCUPIED", "RESERVED"]
+
+  public hideModalDialog = false
+  public numItems: number
+  public myState
+  public i18n
+  public modalHeader:string
+  public security = true
+
+  public pageData = {
+      pagination: {
+          size: 4,
+          page: 1,
+          total: true
+      }
+  }
+
+  constructor(
+    private router:Router, 
+    private securityService: SecurityService, 
+    private oaspI18n: OaspI18n, 
+    private crudRestService: CrudRestService
+  ){
+      if(!this.securityService.getUser()){
+          this.router.navigate(["/"])
+          this.security = false;
+      }else {
+          this.i18n = oaspI18n.getI18n()
+          this.loadTables()
+          this.myState = -1
+          this.headers = [
+            this.i18n.tables.number, 
+            this.i18n.tables.state, 
+            this.i18n.tables.waiter
+          ]
+      }
+  }
+
+  loadTables(){
+      this.crudRestService.getTables(this.pageData)
+                          //we can subscribe to a REST operation
+                          //see REST guide for more details
+                          .subscribe(
+                             data => {
+                               //on success
+                               this.numItems = data.pagination.total 
+                               this.tables = data.result
+                           })
+  }
+
+  openEditModal(){
+      this.modalHeader = this.i18n.details.title + this.selectedTable.number
+      this.hideModalDialog = true
+  }
+
+  searchFilters(filters){
+      this.crudRestService.applyFilters(filters)
+                          .subscribe(
+                             data => {
+                               this.numItems = data.pagination.total;
+                               this.tables = data.result
+                             })
+  }
+
+  pagination(value){
+      this.pageData.pagination.page = value
+      this.loadTables()
+  }
+
+
+  changeState(state){
+      this.selectedTable.state = state
+      this.crudRestService.saveTable(this.selectedTable)
+      this.myState = this.states.indexOf(state) + 1
+  }
+
+  rowSelected(valor){
+    if(valor){
+        this.selectedTable = valor
+        this.myState = this.states.indexOf(this.selectedTable.state) + 1
+    } else{
+        this.selectedTable = new Table(
+          0,
+          undefined,
+          undefined,
+          undefined,
+          undefined
+        )
+        this.myState = -1
+    }
+  }
+}
+
+----

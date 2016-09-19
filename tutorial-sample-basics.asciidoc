@@ -303,5 +303,5 @@ export class BusinessOperations {
 
 This file has a `service` "shape" and will be injected in every REST service we use in the application. It won't let us to be confused with long URLs we may use.
 
-Now we are ready to create our first view component: link:tutorial-sample-logincomponent[LoginComponent]
+Now we are ready to create every model that will match with the server-side DTOs: link:tutorial-sample-models[Models]
 

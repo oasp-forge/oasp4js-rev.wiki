@@ -23,6 +23,7 @@
 ** link:tutorial-sample-basics[The basics]
 ** link:tutorial-sample-models[Models]
 ** Views
+*** link:tutorial-sample-headercomponent[HeaderComponent]
 *** link:tutorial-sample-logincomponent[LoginComponent]
 *** link:tutorial-sample-crudcomponent[CrudComponent]
 *** link:tutorial-sample-kitchencomponent[KitchenComponent]

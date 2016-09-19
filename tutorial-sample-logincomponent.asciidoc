@@ -127,32 +127,42 @@ In this file we manage all the business operations to the server-side, and we wi
 [source,javascript]
 ----
 login(username,password){
-
+      
+      //JSON object sent on the POST login operation
       let formData={
         j_username:username,
         j_password:password
-      };
+      }
+
       this.http.post(this.BO.loginPOST,JSON.stringify(formData))
+               //the result will be interpreted as JSON
                .map(res => JSON.stringify(res))
                .subscribe(
                  data => {
+                   //on success
                    this.http.get(this.BO.csrfGET)
+                            //the result will be interpreted as JSON
                             .map(res => res.json())
-                            .subscribe(data => {
-                                Headerlogged = true
-                                // csrfToken = data.token;
-                                sessionExpired = false;
-                                user = new User(0,"notUserYet", "notPasswordYet", 3);
-                                this.http.addDefaultHeader('X-CSRF-TOKEN', csrfToken)
-                                if(user.permission == 1 || 3){
-                                    this.router.navigate(['/Tables']) //navigation to Tables view
-                                }
-                                if(user.permission == 2){
-                                    this.router.navigate(["/Kitchen"]) //navigation to Kitchen view
-                                }
+                            .subscribe(
+                                data => {
+                                  //on success
+                                  Headerlogged = true
+                                  // csrfToken = data.token
+                                  sessionExpired = false
+                                  user = new User(0,"notUserYet", "notPasswordYet", 3)
+                                  this.http.addDefaultHeader('X-CSRF-TOKEN', csrfToken)
+                                  if(user.permission == 1 || 3){
+                                    //navigation to Tables view
+                                    this.router.navigate(['/Tables']) 
+                                  }
+                                  if(user.permission == 2){
+                                      //navigation to Kitchen view
+                                      this.router.navigate(["/Kitchen"]) 
+                                  }               
                             })
                  },
                  err => {
+                   //on failure
                    errorLogin = false
                 })
     }

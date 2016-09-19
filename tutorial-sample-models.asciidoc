@@ -5,14 +5,21 @@ Models will the objects of the application that will match those required or sen
 [source,javascript]
 ----
 ├── (...)
-├── models
-    ├── offer.model.ts
-    ├── order.model.ts
-    ├── orderposition.model.ts
-    ├── product.model.ts
-    ├── staffmember.model.ts
-    ├── table.model.ts
-    └── user.model.ts
+├── models/
+    ├── offer/
+        └── offer.model.ts
+    ├── order/
+        └── order.model.ts
+    ├── orderposition/
+        └── orderposition.model.ts
+    ├── product/
+        └── product.model.ts
+    ├── staffmember/
+        └── staffmember.model.ts
+    ├── table/
+        └── table.model.ts
+    └── user/
+        └── user.model.ts
 ├── (...)
 ----
 

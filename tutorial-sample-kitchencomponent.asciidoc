@@ -1,0 +1,4 @@
+= Kitchen Component
+
+=== kitchen.component.ts
+=== kitchen.component.html

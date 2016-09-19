@@ -135,4 +135,4 @@ export class User {
 }
 ----
 
-After having all this set up, let's create our first view component: 
+After having all this set up, let's create our first view component: link:tutorial-sample-logincomponent[LoginComponent]

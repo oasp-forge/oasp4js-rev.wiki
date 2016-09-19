@@ -88,7 +88,10 @@ import { SecurityService} from './oasp/oasp-security/oasp-security.service'
   styleUrls: ['./main/css/oasp4js-sample.component.css'], 
   //providers from the framework
   providers:[SecurityService, OaspI18n],
-  //Every component called by its tag on the template will be a directive for its father's component
+  /*
+    Every component called by its tag on the template 
+    will be a directive for its father's component
+  */
   directives: [HeaderComponent, ModalDialogComponent, ROUTER_DIRECTIVES] 
 })
 

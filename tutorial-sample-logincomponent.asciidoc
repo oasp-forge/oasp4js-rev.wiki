@@ -122,7 +122,7 @@ Let's have a look about how the template `login.component.html` would be created
 
 The component is almost ready. As we said before, this component will navigate, taking into account result of server operations, to some other components. That is why we need to carefully add some information to the `oasp-security.service.ts` file. 
 
-In this file we manage all the business operations to the server-side, and we will need to modify the `login()` having a new one as follows:
+In this file we manage all the business operations to the server-side, and we will need to modify the `login()` function having a new one as follows:
 
 [source,javascript]
 ----

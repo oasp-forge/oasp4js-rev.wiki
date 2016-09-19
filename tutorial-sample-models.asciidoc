@@ -1,0 +1,136 @@
+= Models
+
+Models will the objects of the application that will match those required or sent by the server-side. We will need to create as many `*.model.ts` files as the server requires:
+
+[source,javascript]
+----
+├── (...)
+├── models
+    ├── offer.model.ts
+    ├── order.model.ts
+    ├── orderposition.model.ts
+    ├── product.model.ts
+    ├── staffmember.model.ts
+    ├── table.model.ts
+    └── user.model.ts
+├── (...)
+----
+
+=== offer.model.ts
+[source,javascript]
+----
+export class Offer {
+
+  constructor(
+    public id: number,
+    public modificationCounter: number,
+    public description: string,
+    public name: string,
+    public price: number,
+    public number: number,
+    public state: number,
+    public drink_id: number,
+    public meal_id: number,
+    public sideDish_id: number
+  ){}
+
+}
+----
+=== order.model.ts
+[source,javascript]
+----
+export class Order {
+
+  constructor(
+    public id: number,
+    public modificationCounter: number,
+    public state: number,
+    public table_id: number
+  ){}
+
+}
+
+----
+=== orderposition.model.ts
+[source,javascript]
+----
+export class OrderPosition {
+
+  constructor(
+    public id: number,
+    public modificationCounter: number,
+    public comment: string,
+    public cook_id: number,
+    public offerId: number,
+    public offerName: string,
+    public price: number,
+    public state: string,
+    public drinkState: number,
+    public order_id: number
+  ){}
+
+}
+----
+=== product.model.ts
+[source,javascript]
+----
+export class Product {
+
+  constructor(
+    public dtype: string,
+    public id: number,
+    public modificationCounter: number,
+    public description: string,
+    public name: string,
+    public alcoholic: boolean,
+    public pictureId: number
+  ){}
+
+}
+----
+=== staffmember.model.ts
+[source,javascript]
+----
+export class Staffmember {
+
+  constructor(
+    public id: number,
+    public modificationCounter: number,
+    public firstname: string,
+    public lastname: string,
+    public login: string,
+    public role: number
+  ){}
+
+}
+----
+=== table.model.ts
+[source,javascript]
+----
+export class Table {
+
+  constructor(
+    public id: number,
+    public modificationCounter: number,
+    public number: number,
+    public state: string,
+    public waiterId: number
+  ){}
+
+}
+
+----
+=== user.model.ts
+[source,javascript]
+----
+export class User {
+
+  constructor(
+    public id: number,
+    public username: string,
+    public password: string,
+    public permission: number
+  ) {}
+
+}
+----

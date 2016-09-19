@@ -16,9 +16,7 @@ The complete structure of *LoginComponent* will be as follows (it will be locate
 ├── (...)
 ----
 
-The purpose now is to implement two files that will generate a view for our login. First, let's start with *LoginComponent*, which is the proper angular2 file.
-
-We initialize an Angular2 component by declaring it with the proper decorator: `@Component`.
+This component will show a form where users can enter their credentials and receive some feed-back about the result of the login operation. If the login is correct, the application will navigate to other views like `/tables` and `kitchen`. If it is not, the application will throw a visual message of error.
 
 [source,javascript]
 ----

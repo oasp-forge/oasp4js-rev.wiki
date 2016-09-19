@@ -22,36 +22,96 @@ We initialize an Angular2 component by declaring it with the proper decorator: `
 
 [source,javascript]
 ----
-import {Component} from '@angular/core'
+import { Component, Output, EventEmitter } from '@angular/core'
+import { Router } from '@angular/router'
+import { Observable } from 'rxjs/Observable'
+import { Http, Headers } from '@angular/http'
+import { User } from '../../models/user/User.model'
+import { SecurityService } from '../../../oasp/oasp-security/oasp-security.service'
+import { OaspI18n } from '../../../oasp/oasp-i18n/oasp-i18n.service'
 
 @Component({
   selector:'login',
-  templateUrl: 'app/main/views/login/view/login.component.html',
+  templateUrl: 'app/main/views/login/Login.component.html',
+  providers:[SecurityService, OaspI18n]
 })
 
 export class LoginComponent{
-  constructor(){
+
+  i18n
+
+  constructor(
+     private router: Router, 
+     private oaspI18n: OaspI18n, 
+     private securityService: SecurityService
+  ){
+     this.i18n = oaspI18n.getI18n()
   }
+
+  hideAlertLogin(){
+      this.securityService.closeErrorLogin()
+  }
+
+  validateLogin(username, password){
+      this.securityService.funcionLogin(username,password)
+      this.securityService.functionsesionExpired()
+  }
+
 }
+
 ----
 
 Let's have a look about how the template `login.component.html` would be created.
 [source,html]
 ----
 <div class="loginContainer">
-  <h1>
-    This is the login to the devonfw restaurant example application as technical showcase for an Angular2 client.
-  </h1>
+  <h1>{{i18n.loginPage.intro}}</h1>
   <div>
     <img src="app/main/img/login_logo.png">
   </div>
-  <form>
-    <h2>Sign in</h2>
-    <div class="loginform">
-      <input type="text" [placeholder]="username">
-      <input type="password" [placeholder]="password">
-    </div>
-    <button type="submit" class="btn btn-success"</button>
+
+  <form 
+      (ngSubmit)="validateLogin(usernameLogin.value, passwordLogin.value)" 
+      #loginForm="ngForm">
+      <h2>{{i18n.loginPage.signIn}}</h2>
+      <div class="cuadroUsuario">
+          <div 
+            [hidden]="securityService.geterrorLogin() || securityService.getSessionExpired()" 
+            class="alert alert-danger">
+            <a href="#" class="close" (click) ="hideAlertLogin()">&times;</a>
+            {{i18n.loginPage.failed}}
+          </div>
+          <div [hidden]="user.valid || user.pristine" class ="login-alert">
+            {{i18n.loginPage.form.usernameError}}
+          </div>
+          <input 
+             [placeholder]="i18n.loginPage.form.usernamePlaceHolder" 
+             type="text" 
+             style="margin-bottom:10px;" 
+             #usernameLogin 
+             class="form-control" 
+             required 
+             ngControl="username"  
+             #user="ngForm">
+          <div [hidden]="pass.valid || pass.pristine" class ="login-alert">
+            {{i18n.loginPage.form.passwordError}}
+          </div>
+          <input 
+             type="password" 
+             [placeholder]="i18n.loginPage.form.passwordPlaceHolder" 
+             style="margin-bottom:10px;" 
+             #passwordLogin 
+             class="form-control" 
+             required 
+             ngControl="password" 
+             #pass="ngForm">
+      </div>
+      <button 
+         type="submit" 
+         class="btn btn-success" 
+         [disabled]="!loginForm.form.valid">
+           {{i18n.buttons.submitBtn}}
+      </button>
   </form>
 </div>
 ----

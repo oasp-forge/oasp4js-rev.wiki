@@ -1,0 +1,16 @@
+= Header Component
+
+[source,javascript]
+----
+├── (...)
+├── views/
+      └── header/
+          ├── service/
+              └── (...)
+          └── view/
+              ├── header.component.html
+              └── header.component.ts
+├── (...)
+----
+=== header.component.ts
+=== header.component.html

@@ -21,6 +21,7 @@
 * link:tutorial-newapp[Start a new application]
 * link:tutorial-sample[Sample application]
 ** link:tutorial-sample-basics[The basics]
+** link:tutorial-sample-models[Models]
 ** Views
 *** link:tutorial-sample-logincomponent[LoginComponent]
 *** link:tutorial-sample-crudcomponent[CrudComponent]

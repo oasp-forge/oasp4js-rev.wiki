@@ -10,6 +10,7 @@
           └── view/
               ├── crud.component.html
               └── crud.component.ts
+      ├── header/
       └── login/
 ├── (...)
 ----

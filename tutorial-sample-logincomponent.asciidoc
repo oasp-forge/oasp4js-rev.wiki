@@ -8,11 +8,8 @@ The complete structure of *LoginComponent* will be as follows (it will be locate
 ├── (...)
 ├── views/
       └── login/
-          ├── service/
-              └── ...                   //To be completed later
-          └── view/
-              ├── login.component.html  //template of the component
-              └── login.component.ts    //main file (component itself)
+          ├── login.component.html
+          └── login.component.ts
 ├── (...)
 ----
 

@@ -11,6 +11,7 @@
           └── view/
               ├── details.component.html
               └── details.component.ts
+      ├── header/
       ├── kitchen/
       └── login/
 ├── (...)

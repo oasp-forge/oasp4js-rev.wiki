@@ -132,9 +132,15 @@ This HTML file will be the visual template for our component. When we call the s
 
 [source,html]
 ----
-<!-- In Angular2 templates it is possible to introduce values from component's variables or even from functions -->
+<!-- 
+     In Angular2 templates it is possible to introduce values 
+     from component's variables or even from functions 
+-->
 <div id="">
-   <header [logged]="securityService.getLogged()" [user] ="securityService.getUser()"></header>
+   <header 
+     [logged]="securityService.getLogged()" 
+     [user] ="securityService.getUser()">
+   </header>
    <!-- <router-outlet> will contain the router option -->
    <div class = "app-body">
       <router-outlet></router-outlet>

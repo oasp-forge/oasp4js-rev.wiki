@@ -167,3 +167,5 @@ login(username,password){
                 })
     }
 ----
+
+Let's see what happens if we navigate to an already created component by checking the next page: link:tutorial-sample-crudcomponent[CrudComponent]

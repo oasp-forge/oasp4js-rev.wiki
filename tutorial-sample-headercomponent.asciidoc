@@ -1,5 +1,8 @@
 = Header Component
 
+This component will be always present and visible during the whole app's navigation. It will contain some useful data such as the already logged user or the logoff option. *HeaderComponent* will always be visually located on the top border of the window.
+
+Its structure is the same as any other component that lacks a service. Both _controller_ `header.component.ts` and _template_ `header.component.html` will be located on `header/` folder. 
 [source,javascript]
 ----
 ├── (...)
@@ -11,6 +14,8 @@
 ├── (...)
 ----
 === header.component.ts
+
+This file complies with functions of what we could understand as a _controller_ and runs its visual _template_ creating, if necessary, listeners and events to interpret user's actions. For instance, on this component we have a logoff button that needs a TypeScript action to call the proper http function to perform its action. This function will be `logOff()` and will be called from the button with the statement `(click) = "logOf()"`.
 
 [source,javascript]
 ----

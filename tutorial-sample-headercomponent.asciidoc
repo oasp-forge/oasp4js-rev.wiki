@@ -113,5 +113,6 @@ export class HeaderComponent {
 
 === Possibly required documentation
 
-* Iterate DOM elements: https://www.youtube.com/watch?v=qPG34qA6EwE
+* Show/hide DOM elements: https://www.youtube.com/watch?v=qPG34qA6EwE
+* Iterate DOM elements: https://www.youtube.com/watch?v=mZRKCQsFlro
 * Inputs and Outputs: https://www.youtube.com/watch?v=3ke5c6nzVC0

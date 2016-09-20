@@ -42,6 +42,8 @@ export class HeaderComponent {
      * Inputs are data introduced from its parent component.
      * That means that oasp4js-sample will contain on its template --
      *   -- a <header> tag defined with [logged] and [user] inside
+     * 
+     * Check the last section for ng2 documentation
      */
     logged: boolean = false
     user: User
@@ -108,3 +110,8 @@ export class HeaderComponent {
 </div>
 
 ----
+
+=== Possibly required documentation
+
+* Iterate DOM elements: https://www.youtube.com/watch?v=qPG34qA6EwE
+* Inputs and Outputs: https://www.youtube.com/watch?v=3ke5c6nzVC0

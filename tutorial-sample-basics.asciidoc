@@ -60,7 +60,7 @@ import { BrowserModule } from '@angular/platform-browser'
 import { NgModule } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { HttpModule } from '@angular/http'
-import { routing }  from './app.routing'
+import { routing }  from './oasp4js-sample.routing'
 
 //components-controllers
 + import { Oasp4jsSampleAppComponent } from './oasp4js-sample.component'
@@ -112,75 +112,42 @@ This file will contain all the logic of the component. It will permit, for insta
 [source,javascript]
 ----
 import { Component } from '@angular/core'
-import { ROUTER_DIRECTIVES, Router, Routes } from "@angular/router"
-import { TimerWrapper } from '@angular/core/src/facade/async'
-import { Http, Response, Headers } from '@angular/http'
-
-import { HeaderComponent } from './main/views/header/Header.component'
-import { LoginComponent } from './main/views/login/Login.component'
-import { CrudComponent } from './main/views/crud/view/Crud.component'
-import { KitchenComponent } from './main/views/kitchen/view/Kitchen.component'
-import { User } from './main/models/user/User.model'
-import { ModalDialogComponent } from './oasp/oasp-ui/modal-dialog/modal-dialog.component'
+import { SecurityService } from './oasp/oasp-security/oasp-security.service'
 import { OaspI18n } from './oasp/oasp-i18n/oasp-i18n.service'
-import { SecurityService} from './oasp/oasp-security/oasp-security.service'
 
-//Router's paths for the 2 main views of the application, Tables and Kitchen
-@Routes([
-    { path: '', component: LoginComponent },
-    { path: '/Tables', component: CrudComponent },
-    { path: '/Kitchen', component: KitchenComponent }
-])
-
-//Declaration of the component.
 @Component({
-  moduleId: module.id,
   selector: 'oasp4js-sample-app',
-  //template of the component
-  templateUrl: 'oasp4js-sample.component.html', 
-  //stylesheet(s)
-  styleUrls: ['./main/css/oasp4js-sample.component.css'], 
-  //providers from the framework
+  templateUrl: 'oasp4js-sample.component.html',
+  styleUrls: ['./main/css/oasp4js-sample.component.css'],
   providers:[SecurityService, OaspI18n],
-  /*
-    Every component called by its tag on the template 
-    will be a directive for its father's component
-  */
-  directives: [HeaderComponent, ModalDialogComponent, ROUTER_DIRECTIVES] 
 })
 
 
 export class Oasp4jsSampleAppComponent {
-  //public/private attributes of the class
-  //if it is not specified, they will be private by default
-  title = "oasp4js-sample works!"
-  public autoLogTitle = "Ooops..."
-  public autoLogInfo = "Session time expired!"
+  title = "oasp4js-sample works!";
+  public autoLogTitle = "Ooops...";
+  public autoLogInfo = "Session time expired!";
+
   i18n
-  
-  //private injected method create a private attribute by default
-  //that can be accessed through this keyword
+
   constructor(
-    private router: Router,                     //this.router
-    private securityService: SecurityService,   //this.securityService
-    private oaspI18n : OaspI18n                 //this.oaspI18n
+    private securityService: SecurityService,
+    private oaspI18n : OaspI18n
   ){
-    //initialization of i18n component
-    this.oaspI18n.initI18n()
-    this.i18n = this.oaspI18n.getI18n()
+    this.oaspI18n.initI18n();
+    this.i18n = this.oaspI18n.getI18n();
   }
 
   validateLogin(username, password){
-      //calls a REST operation to validate the introduced credentials in DOM
-      this.securityService.funcionLogin(username,password)
-      //initializes the countdown of the session
-      this.securityService.functionsesionExpired()
+      this.securityService.funcionLogin(username,password);
+      this.securityService.functionsesionExpired();
   }
 
   hideAlertLogin(){
-      this.securityService.closeErrorLogin()
+      this.securityService.closeErrorLogin();
   }
 }
+
 ---- 
 
 == oasp4js-sample.component.html

@@ -3,7 +3,7 @@
 [source,javascript]
 ----
 ├── (...)
-├── views/
+├── components/
       ├── crud/
           ├── service/
               └── (...)

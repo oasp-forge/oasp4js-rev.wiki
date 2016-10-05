@@ -18,6 +18,7 @@
 * link:oasp-documentation[Contribution to documentation]
 
 === OASP Tutorial
+* link:tutorial-run-sample[Run oasp4j sample App]
 * link:tutorial-newapp[Start a new application]
 * link:tutorial-sample[Sample application]
 ** link:tutorial-sample-basics[The basics]

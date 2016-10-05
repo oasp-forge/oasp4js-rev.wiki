@@ -272,11 +272,11 @@ import { Injectable } from '@angular/core'
 export class BusinessOperations {
 
   private serverPath = 'http://localhost:8081/oasp4j-sample-server/'
-  public tablemgn = this.serverPath + 'services/rest/tablemanagement/v1/'
-  public offermgn = this.serverPath + 'services/rest/offermanagement/v1/'
-  public salesmgn = this.serverPath + 'services/rest/salesmanagement/v1/'
-  public securitymgn = this.serverPath + 'services/rest/security/v1/'
-  public loginmgn = this.serverPath + 'services/rest/'
+  private tablemgn = this.serverPath + 'services/rest/tablemanagement/v1/'
+  private offermgn = this.serverPath + 'services/rest/offermanagement/v1/'
+  private salesmgn = this.serverPath + 'services/rest/salesmanagement/v1/'
+  private securitymgn = this.serverPath + 'services/rest/security/v1/'
+  private loginmgn = this.serverPath + 'services/rest/'
 
   /*
   * GET operations

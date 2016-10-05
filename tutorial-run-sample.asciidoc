@@ -1,0 +1,65 @@
+= Run oasp4j sample App
+
+To properly the application and perform every necessary server-side operation it is needed to run both the oasp4j-sample-core to provide the server-side, as well as the oasp4js-sample-app to provide the client-side.
+
+Some considerations must be taken into account regarding to where the client-side is being executed. As it is clarified on issue #32, if you run it from the oasp4j workspace, the serverPath variable must not contain the string `'/oasp4j-sample-server'`, but it must when it is being executed from outside or from a different folder.
+
+=== From oasp4j workspace
+at `BusinessOperations.ts`:
+
+`private var serverPath = 'http://localhost:8081/';`
+
+=== From outisde
+at `BusinessOperations.ts`:
+
+`private var serverPath = 'http://localhost:8081/oasp4j-sample-server';`
+
+== Run server-side
+
+The execution of the server-side would result as an error depending on certain circumstances. By default, oasp4j is ready to be executed without addition configuration, but if it is going to be run behind a corporate proxy, you will have to set up few things.
+
+=== Using corporate proxy
+
+There are 2 key files to on the server-side, both named as `settings.xml`. Back in windows explorer, go to:
+1. `Devon-dist_2.0.*/conf/.m2/` and add the following code under the `<settings>` tag:
+
+[source,xml]
+
+  <proxies>
+    <proxy>
+      <id>localhttp</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>[…]</host>
+      <port>[…]</port>
+      <username>[…]</username>
+      <password>[…]</password>
+    </proxy>
+    <proxy>
+      <id>localhttps</id>
+      <active>true</active>
+      <protocol>https</protocol>
+      <host>[…]</host>
+      <port>[…]</port>
+      <username>[…]</username>
+      <password>[…]</password>
+    </proxy>
+  </proxies>
+
+---
+
+Obviously, you will need to fill tags <host>, <port>, <username> and <password> to match.
+
+=== Using no proxy
+
+You have to check out that nothing is looking for a proxy url. Check out both `settings.xml` and comment or remove everything that conaints proxy information.
+
+=== Eclipse set up
+
+Go to: `Window > Preferences > General > Network Connections` and, if you are using proxy set it up for HTTP and HTTPS (Selecting "Manual" as Active Provider). If you are not using it, just select "Direct" as Active Provider and everything else will be set up correctly.
+
+Finally, run `SpringBootApp.java` as a Java Application and see the result by going to some GET-like url operation such as `http://localhost:8081/oasp4j-sample-server/service/rest/tablemanagement/v1/table`
+
+== Run client-side
+
+Navigate with `cmd` to `oasp4js-sample` and write `npm start`.

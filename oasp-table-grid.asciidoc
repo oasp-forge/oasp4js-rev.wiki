@@ -11,8 +11,6 @@ The file distribution is the following:
         ├── oasp
             └── oasp-ui
                 ├── grid-table
-                    ├── service
-                         └── Grid-table.service.ts 
                     └── view
                          ├── Grid-table.component.html
                          └── Grid-table.component.ts
@@ -22,7 +20,6 @@ The file distribution is the following:
 [width="80%",frame="topbot",options="header"]
 |======================
 |*File* |*Functionality*
-|Grid-table.service.ts        | Methods to handle internal logic, provide access to mock and rest services
 |Grid-table.component.html    | HTML code to define the style and parameters of the table
 |Grid-table.component.ts      | TypeScript code to create the component and its calls to service
 |======================
@@ -45,6 +42,8 @@ And the data this component will return back is:
 |======================
 |*Output* |*Functionality*
 |objSelected        | Information of the object in the selected row
+|sort               | column and sort direction selected
+
 |======================
 
 == Example of use
@@ -55,7 +54,8 @@ And the data this component will return back is:
     [headers] ="headers"
     [attributeNames] = "attributeNames"
     [dataInput] = "listObjects"
-    (objSelected) = "rowSelected($event)">
+    (objSelected) = "rowSelected($event)"
+    (sort) = "sortBy($event)">
 </grid-table>
 ----
 

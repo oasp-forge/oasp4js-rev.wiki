@@ -1,4 +1,4 @@
-= The Basics (NgModule `oasp4js-sample.module`)
+= The Basics (NgModule `app.module`)
 
 Angular2 has been introducing the concept of *modularity* since its fifth Release Candidate (RC5). Modularity entails a better organization of the application's structure, and allowing it to extend its capabilities from external libraries. 
 
@@ -30,24 +30,21 @@ import { routing }  from './oasp4js-sample.routing'
 @NgModule({
   declarations: [
     Oasp4jsSampleAppComponent,
-    CrudComponent,
-    (...)
   ],
   imports: [
+    OaspModule,
     BrowserModule,
     FormsModule,
     HttpModule,
     routing
   ],
   providers: [
-    CrudRestService,
-    DetailsRestService,
-    (...)
+    //
   ],
   bootstrap: [Oasp4jsSampleAppComponent]
 
 })
-export class Oasp4jsSampleModule { }
+export class AppModule{ }
 
 ----
 

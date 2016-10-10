@@ -1,0 +1,50 @@
+= Sample Application
+
+In this tutorial, we are going to create an application which purpose lies in the management of a restaurant. We will be able to manage tables (their IDs, states and which waiter is in charge), the amount of offered dishes and their assignation to tables, and so on.
+
+We count on some resources provided by Oasp4js. Those resources will be located in a folder called `oasp` where we'll can find a UI library, and some other classes that handle security and internationalization. All of them will be inside of a module. In Angular 2, we define a module as a good way of organizing elements in our application, even if they have different purposes. It won't matter if we are wrapping templates, components, services that communicate with server-sides, etc.
+
+The main structure of our project will have to look like this:
+
+[source]
+----
+└── oasp4js-sample/
+    ├── config/ + coverage/ + dist/ (...)
+    ├── src/
+        ├── app/
+            ├── main/
+                ├── components/
+                ├── css/
+                ├── img/
+                ├── models/
+                ├── resources/
+                ├── BusinessOperations.ts
+                └── i18n.ts
+            ├── oasp/
+                ├── oasp-i18n/
+                ├── oasp-security/
+                ├── oasp-ui/
+                └── oasp.module.ts
+            ├── test/
+            ├── app.module
+            ├── app.routing.ts
+            └── index.ts
+        └── index.html + main.ts + test.ts (...)
+    └── (...)
+    
+----
+
+=== Where are we adding some code?
+
+In this tutorial, mainly, we have to create components that uses services to get/send data from/to the server and test them to verify the communication between all the layers of the application. That is why we will add as many folders to `app/main/components/` as components we have, following the next structure:
+
+[source]
+----
+├── components/
+    └── example/
+        ├── service/
+            └── example.service.ts 
+        └── view/ 
+            ├── example.component.html
+            └── example.component.ts
+----

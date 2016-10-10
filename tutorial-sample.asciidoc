@@ -48,3 +48,12 @@ In this tutorial, mainly, we have to create components that uses services to get
             ├── example.component.html
             └── example.component.ts
 ----
+
+Finally, for testing those created components, we will need to add `*.spec.ts` files to `test/components/` folder. `test/oasp/` folder will contain tests for the provided resources, so they are not mean to be modified.
+
+[source]
+----
+├── test/
+    ├── components/
+    └── oasp/
+----
